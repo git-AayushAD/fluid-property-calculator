@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid Property Calculator | PR-EOS + CoolProp</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Thermodynamic Fluid Property Calculator</h1>
+      <p>Dual-Engine Solver: Custom Peng-Robinson EOS (469 Compounds) + CoolProp Helmholtz Reference</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="top-grid">
+      <!-- Input Panel -->
+      <div class="card">
+        <h2>Step 1. Select Fluid &amp; Mode</h2>
+        <label for="compound-select">Fluid</label>
+        <select id="compound-select"></select>
+
+        <label for="mode-select">Engine Mode</label>
+        <select id="mode-select">
+          <option value="dual" selected>Dual Comparison (PR-EOS + CoolProp)</option>
+          <option value="pr">Custom Peng-Robinson EOS Only</option>
+          <option value="coolprop">CoolProp Reference Only</option>
+        </select>
+
+        <h2>Step 2. Enter Two Conditions</h2>
+        <div class="cond-row">
+          <select id="key1">
+            <option value="T" selected>Temperature (K)</option>
+            <option value="P">Abs. Pressure (bar)</option>
+            <option value="D">Density (kg/m³)</option>
+            <option value="Q">Quality (0 to 1)</option>
+            <option value="H">Enthalpy (kJ/kg)</option>
+            <option value="S">Entropy (kJ/(kg·K))</option>
+            <option value="U">Internal Energy (kJ/kg)</option>
+          </select>
+          <input type="number" id="val1" value="350" step="any" />
+        </div>
+
+        <div class="cond-row">
+          <select id="key2">
+            <option value="T">Temperature (K)</option>
+            <option value="P" selected>Abs. Pressure (bar)</option>
+            <option value="D">Density (kg/m³)</option>
+            <option value="Q">Quality (0 to 1)</option>
+            <option value="H">Enthalpy (kJ/kg)</option>
+            <option value="S">Entropy (kJ/(kg·K))</option>
+            <option value="U">Internal Energy (kJ/kg)</option>
+          </select>
+          <input type="number" id="val2" value="80" step="any" />
+        </div>
+
+        <h2>Step 3. Solve State</h2>
+        <button id="calc-btn" type="button">Calculate Properties</button>
+        <div id="status-box" class="status hidden"></div>
+      </div>
+
+      <!-- Pure-Component Constants Panel -->
+      <div class="card">
+        <h2 id="const-title">Pure-Component Constants</h2>
+        <table class="data-table">
+          <thead>
+            <tr><th>Constant</th><th>Value</th></tr>
+          </thead>
+          <tbody id="constants-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Summary Metrics -->
+    <section id="results-section" class="hidden">
+      <div class="metrics-grid">
+        <div class="metric-card"><span>Phase</span><strong id="m-phase">—</strong></div>
+        <div class="metric-card"><span>Temperature</span><strong id="m-temp">—</strong></div>
+        <div class="metric-card"><span>Pressure</span><strong id="m-press">—</strong></div>
+        <div class="metric-card"><span>Density</span><strong id="m-dens">—</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>Calculated Thermodynamic &amp; Transport Properties</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Custom PR-EOS</th>
+                <th>CoolProp Reference</th>
+                <th>Deviation / Note</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <p class="footnote">
+          *H, U, S, A, and G depend on each engine's zero-datum (Custom PR-EOS: Ideal Gas at 298.15 K, 1 bar; CoolProp: fluid-specific standard datum).
+        </p>
+      </div>
+
+      <div id="charts-card" class="card hidden">
+        <h2>PR-EOS Phase Envelope &amp; Operating State</h2>
+        <div class="charts-grid">
+          <div id="ts-chart" class="chart-box"></div>
+          <div id="pv-chart" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
