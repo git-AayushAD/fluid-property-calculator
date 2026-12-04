@@ -1,5 +1,5 @@
 // Replace with your live Vercel URL after deploying (no trailing slash)
-const API_BASE_URL = "https://fluid-property-calculator.vercel.app/";
+const API_BASE_URL = "https://fluid-property-calculator.vercel.app";
 
 const DEFAULTS = { T: 350, P: 80, D: 150, Q: 0.5, H: 0, S: 0, U: 0 };
 
